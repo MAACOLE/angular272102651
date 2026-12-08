@@ -1,0 +1,54 @@
+/* Tabulator membuat elemennya sendiri, jadi perlu ::ng-deep supaya CSS komponen ini kena */
+
+/* Header tabel biru seperti contoh dosen */
+:host ::ng-deep #tabulator-mahasiswa .tabulator-header,
+:host ::ng-deep #tabulator-mahasiswa .tabulator-header .tabulator-col {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+:host ::ng-deep #tabulator-mahasiswa .tabulator-header .tabulator-col .tabulator-col-sorter .tabulator-arrow {
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+  border-top-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Tombol expand: segitiga biru, berubah jadi panah bawah saat dibuka.
+   Ikon + dan - bawaan Tabulator berupa SVG putih, jadi disembunyikan dan diganti segitiga. */
+:host ::ng-deep #tabulator-mahasiswa .tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle {
+  background: none;
+  color: var(--bs-primary);
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:host ::ng-deep #tabulator-mahasiswa .tabulator-responsive-collapse-toggle svg {
+  display: none !important;
+}
+
+:host ::ng-deep #tabulator-mahasiswa .tabulator-responsive-collapse-toggle::before {
+  content: '\25B6';
+}
+
+:host ::ng-deep #tabulator-mahasiswa .tabulator-responsive-collapse-toggle.open::before {
+  content: '\25BC';
+}
+
+/* Detail baris yang dibuka */
+:host ::ng-deep #tabulator-mahasiswa .tabulator-responsive-collapse {
+  background-color: var(--bs-primary-bg-subtle);
+  padding: 0.5rem 0.75rem;
+}
+
+:host ::ng-deep #tabulator-mahasiswa .detail-mahasiswa td {
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+}
+
+:host ::ng-deep #tabulator-mahasiswa .detail-mahasiswa td:first-child {
+  white-space: nowrap;
+  width: 1%;
+}

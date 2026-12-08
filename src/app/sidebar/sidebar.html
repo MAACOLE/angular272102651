@@ -26,36 +26,60 @@
         <div class="sidebar-wrapper">
           <nav class="mt-2" aria-label="Main navigation">
             <!--begin::Sidebar Menu-->
-            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation" tabindex="-1">
-              <li class="nav-item menu-open">
-                <a href="#" class="nav-link active" aria-expanded="true">
+           <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation" tabindex="-1">
+
+              <!-- Dashboard -->
+              <li class="nav-item {{ (moduleName == 'dashboard' || moduleName == 'dashboard2' || moduleName == 'dashboard3') ? 'menu-open' : '' }}">
+                <a
+                  href="#"
+                  class="nav-link {{ (moduleName == 'dashboard' || moduleName == 'dashboard2' || moduleName == 'dashboard3') ? 'active' : '' }}"
+                  aria-expanded="{{ (moduleName == 'dashboard' || moduleName == 'dashboard2' || moduleName == 'dashboard3') ? 'true' : 'false' }}"
+                >
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
                     Dashboard
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
                 </a>
-                <ul class="nav nav-treeview" style="display: block;">
+                <ul class="nav nav-treeview" [style.display]="(moduleName == 'dashboard' || moduleName == 'dashboard2' || moduleName == 'dashboard3') ? 'block' : 'none'">
                   <li class="nav-item">
-                    <a [routerLink]="['/dashboard']" routerLinkActive="router-link-active" class="nav-link">
+                    <a [routerLink]="['/dashboard']" routerLinkActive="router-link-active"
+                      class="nav-link {{ moduleName == 'dashboard' ? 'active' : '' }}">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v1</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a [routerLink]="['/dashboard2']" routerLinkActive="router-link-active" class="nav-link">
+                    <a [routerLink]="['/dashboard2']" routerLinkActive="router-link-active"
+                      class="nav-link {{ moduleName == 'dashboard2' ? 'active' : '' }}">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v2</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./index3.html" class="nav-link">
+                    <a href="./index3.html" class="nav-link {{ moduleName == 'dashboard3' ? 'active' : '' }}">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v3</p>
                     </a>
                   </li>
                 </ul>
               </li>
+
+              <!-- Mahasiswa (menggantikan Widgets) -->
+              <li class="nav-item">
+                <a [routerLink]="['/mahasiswa']" routerLinkActive="router-link-active"
+                  class="nav-link {{ moduleName == 'mahasiswa' ? 'active' : '' }}"
+                  (click)="closeSidebar()">
+                  <i class="nav-icon bi bi-mortarboard-fill"></i>
+                  <p>Mahasiswa</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                     <a href="/mahasiswa" class="nav-link">
+                       <i class="nav-icon bi bi-mortarboard"></i>
+                       <p>Mahasiswa (Non Router)</p>
+                     </a>
+                   </li>  
               <li class="nav-item">
                 <a href="./starter.html" class="nav-link">
                   <i class="nav-icon bi bi-file-earmark"></i>
@@ -67,41 +91,6 @@
                   <i class="nav-icon bi bi-palette"></i>
                   <p>Theme Generate</p>
                 </a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link" aria-expanded="false">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
-                  <p>
-                    Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="./widgets/small-box.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Small Box</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="./widgets/info-box.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>info Box</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="./widgets/cards.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Cards</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="./widgets/social.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Social &amp; Post</p>
-                    </a>
-                  </li>
-                </ul>
               </li>
               <li class="nav-item">
                 <a href="#" class="nav-link" aria-expanded="false">

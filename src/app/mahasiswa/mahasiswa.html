@@ -1,0 +1,176 @@
+<div class="app-content-header">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-6">
+        <h1 class="mb-0 fs-3">Mahasiswa</h1>
+      </div>
+      <div class="col-sm-6">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb float-sm-end">
+            <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Mahasiswa</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app-content">
+  <div class="container-fluid">
+    @if (pesan(); as p) {
+      <div class="alert alert-{{ p.tipe }} alert-dismissible" role="alert">
+        {{ p.teks }}
+        <button type="button" class="btn-close" aria-label="Close" (click)="tutupPesan()"></button>
+      </div>
+    }
+
+    <!-- Penuh selebar layar di HP, otomatis di layar yang lebih besar -->
+    <div class="d-grid d-sm-block mb-3">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#tambahModal"
+      >
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+        Tambah
+      </button>
+    </div>
+
+    <div class="card card-primary card-outline mb-4">
+      <div class="card-header">
+        <h3 class="card-title text-primary">Data Mahasiswa</h3>
+      </div>
+      <div class="card-body">
+        <div
+          class="d-flex flex-column flex-md-row align-items-center justify-content-md-between gap-2 mb-3"
+        >
+          <label class="d-flex align-items-center gap-2 mb-0 fw-semibold">
+            <select
+              class="form-select form-select-sm w-auto"
+              aria-label="Jumlah baris per halaman"
+              (change)="ubahUkuran($any($event.target).value)"
+            >
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+            entries per page
+          </label>
+          <label class="d-flex align-items-center gap-2 mb-0 fw-semibold">
+            Search:
+            <input
+              type="search"
+              class="form-control form-control-sm"
+              aria-label="Search"
+              (input)="filterBaris($any($event.target).value)"
+            />
+          </label>
+        </div>
+
+        <div id="tabulator-mahasiswa" aria-label="Data Mahasiswa"></div>
+        <div
+          id="paginasiMahasiswa"
+          class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-end mt-2"
+        ></div>
+      </div>
+      <div class="card-footer bg-body d-flex flex-wrap gap-2 align-items-center">
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="exportCsv()">
+          <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>
+          Export CSV
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="exportJson()">
+          <i class="bi bi-filetype-json me-1" aria-hidden="true"></i>
+          Export JSON
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cetak()">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i>
+          Print
+        </button>
+        <span class="ms-auto small text-body-secondary">
+          Powered by <a href="https://tabulator.info/" target="_blank" rel="noopener">Tabulator</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tambah mahasiswa -->
+<div class="modal fade" id="tambahModal" tabindex="-1" aria-labelledby="tambahModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" (submit)="simpan($event)">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="tambahModalLabel">
+          <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+          Mahasiswa Baru
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="nimText" class="form-label">NIM</label>
+          <input id="nimText" name="nim" type="text" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="namaText" class="form-label">Nama</label>
+          <input id="namaText" name="nama" type="text" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="jenisKelaminSelect" class="form-label">Jenis Kelamin</label>
+          <select id="jenisKelaminSelect" name="jenisKelamin" class="form-select" required>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="tempatLahirText" class="form-label">Tempat Lahir</label>
+          <input id="tempatLahirText" name="tempatLahir" type="text" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="tanggalLahirText" class="form-label">Tanggal Lahir (yyyy-mm-dd)</label>
+          <input id="tanggalLahirText" name="tanggalLahir" type="date" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="jpSelect" class="form-label">Jurusan / Prodi</label>
+          <select id="jpSelect" name="jp" class="form-select" required>
+            <option value="SI/SI">SI/SI</option>
+            <option value="TI/TI">TI/TI</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="alamatText" class="form-label">Alamat</label>
+          <input id="alamatText" name="alamat" type="text" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="statusNikahSelect" class="form-label">Status Pernikahan</label>
+          <select id="statusNikahSelect" name="statusPernikahan" class="form-select" required>
+            <option value="Belum Menikah">Belum Menikah</option>
+            <option value="Menikah">Menikah</option>
+            <option value="Duda">Duda</option>
+            <option value="Janda">Janda</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="tahunMasukText" class="form-label">Tahun Masuk</label>
+          <input
+            id="tahunMasukText"
+            name="tahunMasuk"
+            type="number"
+            min="2000"
+            max="2100"
+            class="form-control"
+            required
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" [disabled]="sedangMenyimpan()">
+          <i class="bi bi-save me-1" aria-hidden="true"></i>
+          {{ sedangMenyimpan() ? 'Menyimpan...' : 'Simpan' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
